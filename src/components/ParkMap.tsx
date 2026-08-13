@@ -36,12 +36,14 @@ export default function ParkMap() {
         [Math.max(...lats), Math.max(...lons)],
       ];
 
-      const map = L.map(containerRef.current, { scrollWheelZoom: false }).fitBounds(bounds, { padding: [30, 30] });
+      const map = L.map(containerRef.current, { scrollWheelZoom: false }).fitBounds(bounds, {
+        padding: [30, 30],
+      });
       mapRef.current = map;
 
       L.tileLayer(
         "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        { maxZoom: 21, attribution: "Tiles Â© Esri" }
+        { maxZoom: 21, attribution: "Tiles Â© Esri" },
       ).addTo(map);
 
       layerRef.current = L.layerGroup().addTo(map);
@@ -61,7 +63,10 @@ export default function ParkMap() {
   useEffect(() => {
     if (!mapLoaded) return;
     const L = LRef.current as typeof import("leaflet") | null;
-    const layer = layerRef.current as { clearLayers: () => void; addLayer: (l: unknown) => void } | null;
+    const layer = layerRef.current as {
+      clearLayers: () => void;
+      addLayer: (l: unknown) => void;
+    } | null;
     if (!L || !layer) return;
     layer.clearLayers();
 
@@ -133,7 +138,9 @@ export default function ParkMap() {
         <button
           onClick={setAll}
           className={`rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
-            allOn ? "scale-105 bg-primary text-primary-foreground shadow-[0_0_15px_rgba(var(--primary),0.5)]" : "bg-white/10 text-white hover:bg-white/20"
+            allOn
+              ? "scale-105 bg-primary text-primary-foreground shadow-[0_0_15px_rgba(var(--primary),0.5)]"
+              : "bg-white/10 text-white hover:bg-white/20"
           }`}
         >
           All
@@ -145,7 +152,9 @@ export default function ParkMap() {
               key={row}
               onClick={() => toggle(row)}
               className={`rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
-                on ? "scale-105 bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.4)]" : "bg-white/10 text-white hover:bg-white/20"
+                on
+                  ? "scale-105 bg-white text-black shadow-[0_0_15px_rgba(255,255,255,0.4)]"
+                  : "bg-white/10 text-white hover:bg-white/20"
               }`}
               aria-pressed={on}
             >
@@ -159,4 +168,3 @@ export default function ParkMap() {
     </div>
   );
 }
-

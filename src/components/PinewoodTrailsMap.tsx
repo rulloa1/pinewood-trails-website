@@ -11,13 +11,23 @@ export default function PinewoodTrailsMap() {
   return (
     <section className="mx-auto max-w-[1400px] px-6 py-12 md:px-10">
       <div className="mb-10 text-center">
-        <h2 className="font-display text-4xl font-bold text-foreground">Pinewood Trails on the Map</h2>
-        <p className="mt-2 text-muted-foreground">Explore all {sites.length} sites — tucked into the pines of Magnolia, Texas.</p>
+        <h2 className="font-display text-4xl font-bold text-foreground">
+          Pinewood Trails on the Map
+        </h2>
+        <p className="mt-2 text-muted-foreground">
+          Explore all {sites.length} sites — tucked into the pines of Magnolia, Texas.
+        </p>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
         <div className="overflow-hidden rounded-lg border border-border shadow-md bg-muted">
-          <Suspense fallback={<div className="flex h-[560px] items-center justify-center text-muted-foreground">Loading map…</div>}>
+          <Suspense
+            fallback={
+              <div className="flex h-[560px] items-center justify-center text-muted-foreground">
+                Loading map…
+              </div>
+            }
+          >
             <ParkMap />
           </Suspense>
         </div>
@@ -50,7 +60,8 @@ export default function PinewoodTrailsMap() {
           <div className="rounded-lg border border-primary/20 bg-primary-deep p-6 text-cream shadow-sm">
             <div className="font-script text-2xl">Where folks love to live!</div>
             <p className="mt-2 text-sm opacity-90">
-              Minutes from local shopping, dining, and the natural beauty of the Sam Houston National Forest.
+              Minutes from local shopping, dining, and the natural beauty of the Sam Houston
+              National Forest.
             </p>
           </div>
         </aside>
@@ -58,4 +69,3 @@ export default function PinewoodTrailsMap() {
     </section>
   );
 }
-

@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import { CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -47,29 +53,54 @@ export function BookingCheckoutModal({ site, isOpen, onClose }: BookingCheckoutM
                 Complete Reservation
               </DialogTitle>
               <DialogDescription className="text-cream/70">
-                You selected Site {site.num} ({site.type} • {site.amp}). Please provide your details to secure your spot.
+                You selected Site {site.num} ({site.type} • {site.amp}). Please provide your details
+                to secure your spot.
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleConfirm} className="mt-4 grid gap-5">
               <div className="grid grid-cols-2 gap-4">
                 <label className="block">
-                  <span className="text-xs font-bold uppercase tracking-wider text-cream/70 mb-1.5 block">First Name</span>
-                  <input required type="text" className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-cream focus:border-[#B07045] focus:outline-none transition-colors" />
+                  <span className="text-xs font-bold uppercase tracking-wider text-cream/70 mb-1.5 block">
+                    First Name
+                  </span>
+                  <input
+                    required
+                    type="text"
+                    className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-cream focus:border-[#B07045] focus:outline-none transition-colors"
+                  />
                 </label>
                 <label className="block">
-                  <span className="text-xs font-bold uppercase tracking-wider text-cream/70 mb-1.5 block">Last Name</span>
-                  <input required type="text" className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-cream focus:border-[#B07045] focus:outline-none transition-colors" />
+                  <span className="text-xs font-bold uppercase tracking-wider text-cream/70 mb-1.5 block">
+                    Last Name
+                  </span>
+                  <input
+                    required
+                    type="text"
+                    className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-cream focus:border-[#B07045] focus:outline-none transition-colors"
+                  />
                 </label>
               </div>
               <label className="block">
-                <span className="text-xs font-bold uppercase tracking-wider text-cream/70 mb-1.5 block">Email</span>
-                <input required type="email" className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-cream focus:border-[#B07045] focus:outline-none transition-colors" />
+                <span className="text-xs font-bold uppercase tracking-wider text-cream/70 mb-1.5 block">
+                  Email
+                </span>
+                <input
+                  required
+                  type="email"
+                  className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-cream focus:border-[#B07045] focus:outline-none transition-colors"
+                />
               </label>
               <label className="block">
-                <span className="text-xs font-bold uppercase tracking-wider text-cream/70 mb-1.5 block">Phone Number</span>
-                <input required type="tel" className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-cream focus:border-[#B07045] focus:outline-none transition-colors" />
+                <span className="text-xs font-bold uppercase tracking-wider text-cream/70 mb-1.5 block">
+                  Phone Number
+                </span>
+                <input
+                  required
+                  type="tel"
+                  className="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-2.5 text-cream focus:border-[#B07045] focus:outline-none transition-colors"
+                />
               </label>
-              
+
               <div className="mt-2 rounded-xl bg-[#B07045]/10 border border-[#B07045]/20 p-4">
                 <div className="flex justify-between items-center mb-2">
                   <span className="text-cream/80">Rate ({site.type})</span>
@@ -85,7 +116,7 @@ export function BookingCheckoutModal({ site, isOpen, onClose }: BookingCheckoutM
                 </div>
               </div>
 
-              <button 
+              <button
                 disabled={isSubmitting}
                 className="w-full mt-2 rounded-xl bg-gradient-to-r from-[#B07045] to-[#855030] px-6 py-3.5 font-display text-lg font-bold text-white shadow-lg hover:from-[#CD8C5D] hover:to-[#B07045] transition-all disabled:opacity-70"
               >
@@ -100,9 +131,10 @@ export function BookingCheckoutModal({ site, isOpen, onClose }: BookingCheckoutM
             </div>
             <h3 className="font-display text-3xl font-bold mb-2">You're All Set!</h3>
             <p className="text-cream/80 mb-8 max-w-sm">
-              Your reservation for Site {site.num} has been confirmed. We've sent a confirmation email with details about your stay.
+              Your reservation for Site {site.num} has been confirmed. We've sent a confirmation
+              email with details about your stay.
             </p>
-            <button 
+            <button
               onClick={handleClose}
               className="rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 px-8 py-3 font-display font-bold transition-all"
             >

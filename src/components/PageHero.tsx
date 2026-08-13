@@ -62,7 +62,7 @@ export function PageHero({
       centerShift_x,
       centerShift_y,
       img.width * ratio,
-      img.height * ratio
+      img.height * ratio,
     );
   };
 
@@ -77,27 +77,27 @@ export function PageHero({
       }
     };
     window.addEventListener("resize", handleResize);
-    handleResize(); 
+    handleResize();
     return () => window.removeEventListener("resize", handleResize);
   }, [images]);
 
   useEffect(() => {
     if (!isLoaded || images.length !== FRAME_COUNT) return;
-    
+
     drawFrame(1, images);
 
     let requestRef: number;
     const handleScroll = () => {
       requestRef = requestAnimationFrame(() => {
         if (!containerRef.current) return;
-        
+
         const scrollPosition = window.scrollY;
         const containerTop = containerRef.current.offsetTop;
         const containerHeight = containerRef.current.scrollHeight - window.innerHeight;
-        
+
         const rawProgress = (scrollPosition - containerTop) / containerHeight;
         const progress = Math.min(Math.max(rawProgress, 0), 1);
-        
+
         const frameIndex = Math.floor(progress * (FRAME_COUNT - 1)) + 1;
         drawFrame(frameIndex, images);
       });
@@ -105,7 +105,7 @@ export function PageHero({
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
-    
+
     return () => {
       window.removeEventListener("scroll", handleScroll);
       if (requestRef) cancelAnimationFrame(requestRef);
@@ -115,8 +115,11 @@ export function PageHero({
   return (
     <section ref={containerRef} className="relative h-[300vh] bg-primary-deep">
       <div className="sticky top-0 h-[60vh] md:h-[75vh] w-full overflow-hidden bg-primary-deep">
-        <canvas ref={canvasRef} className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${isLoaded ? 'opacity-100' : 'opacity-0'}`} />
-        
+        <canvas
+          ref={canvasRef}
+          className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${isLoaded ? "opacity-100" : "opacity-0"}`}
+        />
+
         <div className="absolute inset-0 bg-black/50" />
 
         <div className="relative mx-auto flex h-full max-w-[1400px] flex-col justify-center px-6 md:px-10 pb-16">
@@ -127,7 +130,7 @@ export function PageHero({
             <span className="opacity-50">/</span>
             <span className="text-cream">{crumb}</span>
           </nav>
-          
+
           <h1 className="font-display text-4xl md:text-5xl font-bold text-cream tracking-tight animate-in fade-in slide-in-from-bottom-8 duration-[1500ms] fill-mode-both">
             {title}
           </h1>
@@ -136,7 +139,7 @@ export function PageHero({
               {subtitle}
             </p>
           )}
-          
+
           <div className="absolute bottom-6 left-6 md:left-10 animate-bounce flex items-center gap-2 text-cream/80 text-sm font-medium">
             <ChevronDown className="h-4 w-4" />
             Scroll to explore
@@ -146,4 +149,3 @@ export function PageHero({
     </section>
   );
 }
-

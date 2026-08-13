@@ -74,19 +74,34 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Pinewood Trails RV Park â€” Magnolia, TX" },
-      { name: "description", content: "Peaceful RV park nestled in the pines of Magnolia, Texas. Full hookups, modern amenities, friendly service. Book your stay today." },
+      {
+        name: "description",
+        content:
+          "Peaceful RV park nestled in the pines of Magnolia, Texas. Full hookups, modern amenities, friendly service. Book your stay today.",
+      },
       { property: "og:title", content: "Pinewood Trails RV Park â€” Magnolia, TX" },
-      { property: "og:description", content: "Peaceful RV park nestled in the pines of Magnolia, Texas. Full hookups, modern amenities, friendly service. Book your stay today." },
+      {
+        property: "og:description",
+        content:
+          "Peaceful RV park nestled in the pines of Magnolia, Texas. Full hookups, modern amenities, friendly service. Book your stay today.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:title", content: "Pinewood Trails RV Park â€” Magnolia, TX" },
-      { name: "twitter:description", content: "Peaceful RV park nestled in the pines of Magnolia, Texas. Full hookups, modern amenities, friendly service. Book your stay today." },
+      {
+        name: "twitter:description",
+        content:
+          "Peaceful RV park nestled in the pines of Magnolia, Texas. Full hookups, modern amenities, friendly service. Book your stay today.",
+      },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=Inter:wght@400;500;600&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Dancing+Script:wght@500;700&family=Inter:wght@400;500;600&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -119,4 +134,3 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-

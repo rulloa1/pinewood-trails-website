@@ -33,7 +33,7 @@ export function ScrollReveal({
       {
         threshold,
         rootMargin: "0px 0px -50px 0px", // Trigger slightly before it hits the bottom
-      }
+      },
     );
 
     if (ref.current) {
@@ -47,7 +47,7 @@ export function ScrollReveal({
 
   const getAnimationClasses = () => {
     if (!isVisible) return "opacity-0 translate-y-8"; // Default pre-animation state
-    
+
     switch (animation) {
       case "fade-in":
         return "animate-in fade-in fill-mode-both";
@@ -79,4 +79,3 @@ export function ScrollReveal({
     </div>
   );
 }
-
